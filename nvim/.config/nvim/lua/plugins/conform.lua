@@ -62,11 +62,19 @@ return {
 					["_"] = { "trim_whitespace" },
 					json = { "prettier" },
 					yaml = { "prettier" },
-					markdown = { "prettier" },
+					markdown = { "rumdl", "prettier", stop_after_first = true },
 					ruby = { "rubocop" },
 					cmake = { "gersemi" },
 				},
 				formatters = {
+					rumdl = {
+						-- the file name lets rumdl find the .rumdl.toml of the project
+						args = { "fmt", "--stdin-filename", "$FILENAME", "-" },
+						-- only in projects with a .rumdl.toml, otherwise prettier
+						condition = function(_, ctx)
+							return vim.fs.find(".rumdl.toml", { upward = true, path = ctx.dirname })[1] ~= nil
+						end,
+					},
 					clang_format = {
 						command = find_clang_format(),
 					},

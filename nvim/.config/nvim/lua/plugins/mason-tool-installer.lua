@@ -23,6 +23,7 @@ return {
 					"hadolint",
 					"markdownlint",
 					"prettier",
+					{ "rumdl", version = "v0.3.8" },
 					"yamllint",
 					"cpptools",
 				},
