@@ -134,8 +134,6 @@ return {
 				end,
 			},
 			completion = {
-				nvim_cmp = false,
-				blink = true,
 				min_chars = 0,
 			},
 			picker = {
