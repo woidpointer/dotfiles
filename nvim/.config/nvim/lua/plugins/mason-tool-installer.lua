@@ -13,7 +13,6 @@ return {
 					"rubocop",
 					"neocmake",
 					"gersemi",
-					"black",
 					"ruff",
 					"clang-format",
 					"stylua",

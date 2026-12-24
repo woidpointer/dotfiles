@@ -53,7 +53,7 @@ return {
 				formatters_by_ft = {
 					lua = { "stylua" },
 					-- Conform will run multiple formatters sequentially
-					python = { "black", "ruff" },
+					python = { "ruff_fix", "ruff_format" },
 					cpp = { "clang_format" },
 					-- Use the "*" filetype to run formatters on all filetypes.
 					["*"] = { "codespell" },
