@@ -67,6 +67,21 @@ return {
 				end,
 				desc = "Open Lazygit",
 			},
+			{
+				"<leader>M",
+				function()
+					local file = vim.api.nvim_buf_get_name(0)
+					if vim.bo.filetype ~= "markdown" or not vim.uv.fs_stat(file) then
+						vim.notify("leaf: not a saved markdown file", vim.log.levels.WARN)
+						return
+					end
+					if vim.bo.modified then
+						vim.notify("leaf: unsaved changes are not shown", vim.log.levels.WARN)
+					end
+					Snacks.terminal({ "leaf", "--watch", file })
+				end,
+				desc = "Markdown preview (leaf)",
+			},
 		}, keys.snacks),
 	},
 }
