@@ -14,6 +14,41 @@ M.snacks = {
 				return normalized
 			end
 			local harpoon = require("harpoon")
+			-- Move the item in the harpoon list by delta (-1 = up, 1 = down); the cursor follows
+			local move_item = function(picker, item, delta)
+				if not item then
+					return
+				end
+				local list = harpoon:list()
+				local items = normalize_list(list.items)
+				for i, entry in ipairs(items) do
+					if entry.value == item.text then
+						local target = i + delta
+						if target < 1 or target > #items then
+							return
+						end
+						items[i], items[target] = items[target], items[i]
+						list.items = items
+						picker:find({
+							refresh = true,
+							on_done = function()
+								for idx = 1, picker.list:count() do
+									if picker.list:get(idx).text == item.text then
+										picker.list:view(idx)
+										return
+									end
+								end
+							end,
+						})
+						return
+					end
+				end
+			end
+			local keys = {
+				["dd"] = { "harpoon_delete", mode = { "n", "x" } },
+				["J"] = "harpoon_move_down",
+				["K"] = "harpoon_move_up",
+			}
 			Snacks.picker({
 				finder = function()
 					local file_paths = {}
@@ -24,12 +59,8 @@ M.snacks = {
 					return file_paths
 				end,
 				win = {
-					input = {
-						keys = { ["dd"] = { "harpoon_delete", mode = { "n", "x" } } },
-					},
-					list = {
-						keys = { ["dd"] = { "harpoon_delete", mode = { "n", "x" } } },
-					},
+					input = { keys = keys },
+					list = { keys = keys },
 				},
 				actions = {
 					harpoon_delete = function(picker, item)
@@ -37,6 +68,12 @@ M.snacks = {
 						harpoon:list():remove({ value = to_remove.text })
 						harpoon:list().items = normalize_list(harpoon:list().items)
 						picker:find({ refresh = true })
+					end,
+					harpoon_move_down = function(picker, item)
+						move_item(picker, item, 1)
+					end,
+					harpoon_move_up = function(picker, item)
+						move_item(picker, item, -1)
 					end,
 				},
 			})
