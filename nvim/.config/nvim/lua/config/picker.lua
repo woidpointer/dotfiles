@@ -114,9 +114,50 @@ M.snacks = {
 	{
 		"<leader>se",
 		function()
-			Snacks.picker.icons()
+			-- Fixed list: Snacks keeps the digraph source of <leader>su until restart
+			Snacks.picker.icons({ icon_sources = { "nerd_fonts", "emoji" } })
 		end,
 		desc = "Icons/Emojis",
+	},
+	{
+		"<leader>su",
+		function()
+			local function category(cp)
+				if cp >= 0x2190 and cp <= 0x21FF then
+					return "Arrow"
+				elseif cp >= 0x2200 and cp <= 0x22FF then
+					return "Math"
+				elseif cp >= 0x2500 and cp <= 0x257F then
+					return "Box"
+				elseif cp >= 0x2580 and cp <= 0x259F then
+					return "Block"
+				elseif cp >= 0x25A0 and cp <= 0x25FF then
+					return "Shape"
+				end
+				return "Other"
+			end
+			-- Same data as :digraphs, without ASCII and control characters
+			local items = {}
+			for _, d in ipairs(vim.fn.digraph_getlist(true)) do
+				local cp = vim.fn.char2nr(d[2])
+				if cp > 0xA0 then
+					items[#items + 1] = {
+						icon = d[2],
+						name = ("%s U+%04X"):format(d[1], cp),
+						category = category(cp),
+					}
+				end
+			end
+			-- custom_sources only accepts a file path or URL
+			local file = vim.fn.tempname()
+			vim.fn.writefile({ vim.json.encode(items) }, file)
+			Snacks.picker.icons({
+				title = "Unicode Symbols",
+				icon_sources = { "digraph" },
+				custom_sources = { digraph = file },
+			})
+		end,
+		desc = "Unicode symbols (digraphs)",
 	},
 	{
 		"<leader>fgd",
