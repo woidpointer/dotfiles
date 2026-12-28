@@ -23,7 +23,8 @@ return {
             -- Only run the linter in buffers that you can modify in order to
             -- avoid superfluous noise, notably within the handy LSP pop-ups that
             -- describe the hovered symbol using Markdown.
-            if vim.opt_local.modifiable:get() then
+            -- Skip buffers without a file (e.g. the vault-recall window).
+            if vim.bo.buftype == "" and vim.opt_local.modifiable:get() then
               lint.try_lint()
             end
           end,
