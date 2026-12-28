@@ -1,7 +1,6 @@
 return {
 	"woidpointer/vault-recall.nvim",
 	-- Local checkout for testing; remove `dir` to install from GitHub.
-	dir = "~/develop/github/woidpointer/vault-recall.nvim",
 	cmd = "VaultRecall",
 	keys = {
 		-- Not <leader>vr: venn.nvim maps <leader>v.
